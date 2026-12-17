@@ -10,7 +10,7 @@ let html=fs.readFileSync('index.html','utf8').replace(/data:(audio\/mpeg|image\/
  files.set(data,file)
  return file
 })
-html=html.replace('</title>','</title><meta name="robots" content="noindex,nofollow"><meta name="description" content="Пуфф и Хопс. Раскрой восемь дел вместе с кроликами-детективами!">')
+html=html.replace('</title>','</title><meta name="robots" content="noindex,nofollow"><meta name="description" content="Пуфф и Хопс. Раскрой два дела вместе с кроликами-детективами!">')
 new Function(html.split('<script>')[1].split('</script>')[0])
 fs.writeFileSync('puff-hops-web/dist/index.html',html)
 console.log(files.size,html.length,html.includes('C:/'))

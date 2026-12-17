@@ -1,9 +1,21 @@
 const interfacePaths={
+ pause:'M8 5v14M16 5v14',settings:'M3 7h4m6 0h8M3 17h10m6 0h2M13 7a3 3 0 1 1-6 0 3 3 0 0 1 6 0M19 17a3 3 0 1 1-6 0 3 3 0 0 1 6 0',
+ close:'M6 6l12 12M6 18L18 6',
+ up:'M12 21V3M5 10l7-7 7 7',down:'M12 3v18m-7-7 7 7 7-7',
+ back:'M21 12H3m7-7-7 7 7 7',expand:'M5 15l7-7 7 7',
+ repeat:'M20 10a8.5 8.5 0 1 0-2 8M20 4v6h-6',
+ undo:'M9 4 3 10l6 6M3 10h11a7 7 0 0 1 7 7v2',
+ row:'M2 12h20M8 6l-6 6 6 6m8-12 6 6-6 6',
+ column:'M12 2v20M6 8l6-6 6 6M6 16l6 6 6-6',
  key:'M14 12a5.5 5.5 0 1 0-2-2L3 19v3h4v-3h3v-3z M17 7h.1',
  music:'M9 17V5l11-2v12M9 17a3 3 0 1 1-3-3h3M20 15a3 3 0 1 1-3-3h3M9 9l11-2',
  reset:'M4 10a8.5 8.5 0 1 1 2 8M4 4v6h6',
  left:'M15 5l-7 7 7 7',right:'M9 5l7 7-7 7',
  menu:'M4 6h16M4 12h16M4 18h16'
+}
+function starIcon(filled=true){
+ const shape='M12 2 15.3 8.4 22.5 9.5 17.3 14.6 18.5 22 12 18.6 5.5 22 6.7 14.6 1.5 9.5 8.7 8.4Z'
+ return '<svg class="scoreStar'+(filled?'':' empty')+'" viewBox="0 0 24 24" aria-hidden="true"><path d="'+shape+'"/>'+(filled?'<path d="M4 10.6 9.4 9.8 12 4.7 12 12Z" fill="#fff4a6" stroke="none"/><path d="M12 12 17 19.6 12 17 7 19.6Z" fill="#f3981f" stroke="none"/>':'')+'</svg>'
 }
 const badges={
  files:'<path fill="#bc7e3e" d="M2 6V3h8l2 3h10v15H2Z"/><path fill="#fff4cc" d="M5 7h14v9H5z"/><path fill="#fbb443" d="M1 10h22l-2 11H3Z"/><path fill="#fff" d="M9 13h6v3H9z"/>',
@@ -19,10 +31,6 @@ function spotArt(id){
 }
 function skinScreen(previous){
  const pageNode=app.querySelector(':scope > :not(.wallet)')||app.firstElementChild
- for(const group of app.querySelectorAll('nav,.fileNav')){
-  const arrows=group.querySelectorAll('button')
-  arrows.forEach((b,i)=>{b.innerHTML=icon(i?'right':'left')})
- }
  if(!pageNode||!previous||previous===pageNode.className||pageNode.matches('.game,.hub,.officeRoom,.fileBook,.atlas'))return
  motion(pageNode,[{opacity:.25},{opacity:1}],185)
 }

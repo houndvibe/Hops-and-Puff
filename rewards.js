@@ -64,7 +64,9 @@ function finishPay(){
  app.querySelectorAll('.flying,.spark').forEach(node=>node.remove())
  const panel=app.querySelector('.payout')
  panel.disabled=true;panel.setAttribute('aria-label','Награда получена')
- block.textContent=storageIssue?'Сохранение недоступно':receipt.newCup?'Кубок сыщиков теперь в бюро!':receipt.rankUp?'★ Бюро достигло ур. '+tier()+'!':debug?'Начислено · Дебаг':'✓ Награда получена'
+ block.innerHTML=storageIssue?'Сохранение недоступно':receipt.newCup?'Кубок сыщиков теперь в бюро!':receipt.rankUp?starIcon()+' Бюро достигло ур. '+tier()+'!':debug?'Начислено · Дебаг':'✓ Награда получена'
+ if(receipt.deposit&&!storageIssue)block.innerHTML=(receipt.repairReady?'Хватит на ремонт! ':'На ремонт ')+amount('cash',grant,true)+(receipt.newCup?' · Кубок в бюро!':receipt.rankUp?' · Бюро ур. '+tier():'')
+ guideResult()
 }
 function skipPay(){
  if(phase!=='finish')return
@@ -119,7 +121,7 @@ function celebrate(score){
  })
  for(let i=0;i<(score===3?24:10);i++){
   const s=document.createElement('i')
-  s.className='spark';s.textContent=i%3?'✦':'●';s.setAttribute('aria-hidden','true')
+  s.className='spark';s.textContent=i%3?'':'●';s.setAttribute('aria-hidden','true')
   s.style.color=['#ffca45','#fffbdb','#8ce8cb'][i%3]
   const side=i%2?1:-1
   s.style.left=side<0?'13%':'87%';s.style.top='33%'
@@ -191,7 +193,7 @@ function animatePurchase(action,before,complete){
   for(let i=0;i<10;i++){
    const a=i*Math.PI/5,r=34+(i%2)*16
    const star=document.createElement('i')
-   star.className='spark';star.textContent='✦'
+   star.className='spark';star.setAttribute('aria-hidden','true')
    star.style.cssText='left:'+(x-8)+'px;top:'+(y-12)+'px;color:'+(i%2?'#ffcf43':'#fff9cc')
    layer.append(star)
    motion(star,[{opacity:1,transform:'scale(.45)',easing:'ease-out'},
@@ -209,10 +211,11 @@ function animatePurchase(action,before,complete){
 
 
 function missionProgress(){
- const titles=['Победы','На 3 ★','Виды игр']
+ if(!openPoint('jobs'))return ''
+ const titles=['Победы','На 3 '+starIcon(),'Виды игр']
  const ready=taskData.filter((_,i)=>job(i).ready).length
  return `<button class="missionTrack" data-action="jobs">
- <span class="trackHead">Поручения <b>${ready?'Готово · '+ready+'  К доске':'К доске'} ›</b></span>
+ <span class="trackHead">Поручения <b>${ready?'Готово · '+ready+'  К доске':'К доске'} ${icon('right')}</b></span>
  ${titles.map((label,i)=>{
   const {name,goal,ready}=job(i),value=Math.min(goal,office.jobs[i])
   return `<span class="objective ${ready?'done':''}" title="${name}">

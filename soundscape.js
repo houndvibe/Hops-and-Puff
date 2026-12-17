@@ -56,6 +56,9 @@ function foley(event){
    rustle(900,4400,.095,.1);rustle(3400,830,.085,.09,.075);break
   case 'swap':
    rustle(480,2300,.08,.14);note(290,.04,.11,.08,'sine',480);break
+  case 'pour':
+   rustle(760,1520,.055,.23)
+   note(340,.041,.11,0,'sine',620);note(465,.037,.12,.1,'sine',890);break
   case 'camera':
    for(const delay of [0,.083]){
     rustle(3900,820,.15,.056,delay);note(550,.046,.06,delay,'triangle',150)
@@ -71,7 +74,7 @@ function foley(event){
 }
 function refreshAmbience(){
  const scene=phase==='map'?page:phase==='office'||phase==='decor'||Object.hasOwn(roomNames,phase)?phase:null
- const audible=enabled&&!document.hidden
+ const audible=enabled&&!document.hidden&&!breakCard
  if(effectsBus)effectsBus.gain.setTargetAtTime(audible?1:0,audio.currentTime,.009)
  if(!audible||phase!=='finish'&&!app.querySelector('.game'))restoreMusic()
  if(ambience&&audible&&ambience.scene===scene)return
