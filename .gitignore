@@ -1,0 +1,11 @@
+/archive/
+/dist/
+/preview/
+/puff-hops-web/
+/index.html
+/references/photo_2026-*.jpg
+node_modules/
+.env
+.env.*
+.DS_Store
+Thumbs.db
